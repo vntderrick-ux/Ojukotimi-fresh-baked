@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ojukotimi Bakery</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Custom scroll behavior for navigation */
+        html {
+            scroll-behavior: smooth;
+        }
+        /* Custom background for the gallery section for high contrast (Warm Dark) */
+        .gallery-bg {
+            background-color: #261e1e; /* Deep, warm brown/black */
+        }
+        .text-accent {
+            color: #e0a9a1; /* A soft, inviting dusty rose accent color */
+        }
+        .bg-accent {
+            background-color: #e0a9a1;
+        }
+        .hover-scale {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .hover-scale:hover {
+            transform: scale(1.03);
+            box-shadow: 0 10px 15px rgba(0, 0, 0, 0.5);
+        }
+        /* Style for the 'lightbox' overlay */
+        .lightbox {
+            display: none;
+            position: fixed;
+            z-index: 999;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+        }
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+            object-fit: contain;
+        }
+    </style>
+</head>
+<body class="font-sans bg-white text-gray-800">
+
+    <!-- Header & Navigation -->
+    <header class="sticky top-0 z-10 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center py-4">
+            <h1 class="text-2xl font-bold tracking-tight text-gray-900">
+                <span class="text-accent">Oju</span>kotimi
+            </h1>
+            <nav class="space-x-4">
+                <a href="#home" class="text-gray-600 hover:text-accent rounded-md transition duration-150 ease-in-out p-2 hidden sm:inline-block">Home</a>
+                <a href="#portfolio" class="text-gray-600 hover:text-accent rounded-md transition duration-150 ease-in-out p-2">Menu</a>
+                <a href="#about" class="text-gray-600 hover:text-accent rounded-md transition duration-150 ease-in-out p-2 hidden sm:inline-block">Our Story</a>
+                <a href="#contact" class="bg-gray-900 text-white px-4 py-2 rounded-lg hover:bg-accent hover:text-gray-900 transition duration-300 shadow-md">Order</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="home" class="relative h-[60vh] md:h-[80vh] flex items-center justify-center overflow-hidden">
+            <img 
+                src="https://placehold.co/1920x1080/4a2c2c/e0a9a1?text=Fresh+Sourdough+and+Wheat" 
+                alt="A large, tempting photo of fresh baked goods with wheat stalks" 
+                class="absolute inset-0 w-full h-full object-cover opacity-70"
+                onerror="this.onerror=null; this.src='https://placehold.co/1920x1080/4a2c2c/e0a9a1?text=Fresh+Sourdough+and+Wheat';"
+            >
+            <div class="relative z-10 text-center p-8 bg-black bg-opacity-50 rounded-xl">
+                <h2 class="text-4xl sm:text-6xl lg:text-8xl font-extrabold text-white tracking-tight leading-tight mb-4">
+                    OJUKOTIMI
+                </h2>
+                <p class="text-xl sm:text-2xl text-accent font-light">
+                    Handcrafted Pastries, Bread, and Comfort.
+                </p>
+            </div>
+        </section>
+
+        <!-- Menu Gallery Section -->
+        <section id="portfolio" class="gallery-bg py-16 md:py-24">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-white mb-12">
+                    Our Signature Bakes
+                </h2>
+                
+                <!-- Responsive Photo Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                    
+                    <!-- Gallery Item 1: Rustic Bread -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/6b4d3d/e0a9a1?text=RUSTIC+BREAD')">
+                        <img src="https://placehold.co/800x600/6b4d3d/e0a9a1?text=RUSTIC+BREAD" alt="Artisan Sourdough Loaf" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/6b4d3d/e0a9a1?text=RUSTIC+BREAD';">
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Artisan Sourdough</h3>
+                            <p class="text-sm text-gray-400">Bread Program</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 2: Cakes -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/a38b8b/FFFFFF?text=CUSTOM+CAKES')">
+                        <img src="https://placehold.co/800x600/a38b8b/FFFFFF?text=CUSTOM+CAKES" alt="Elegant Wedding Tier Cake" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/a38b8b/FFFFFF?text=CUSTOM+CAKES';">
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Celebration Cakes</h3>
+                            <p class="text-sm text-gray-400">Custom Orders</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 3: Pies -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/c77d7d/000000?text=SEASONAL+PIES')">
+                        <img src="https://placehold.co/800x600/c77d7d/000000?text=SEASONAL+PIES" alt="Fresh Baked Apple Pie" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/c77d7d/000000?text=SEASONAL+PIES';">
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Seasonal Pies</h3>
+                            <p class="text-sm text-gray-400">Sweet & Savory</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Gallery Item 4: Cookies -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/aa8a66/FFFFFF?text=CHOCOLATE+CHIP')">
+                        <img src="https://placehold.co/800x600/aa8a66/FFFFFF?text=CHOCOLATE+CHIP" alt="Chocolate Chip Cookies" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/aa8a66/FFFFFF?text=CHOCOLATE+CHIP';">
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Classic Cookies</h3>
+                            <p class="text-sm text-gray-400">Freshly Baked</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 5: Croissants -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/8d6868/FFFFFF?text=CROISSANTS')">
+                        <img src="https://placehold.co/800x600/8d6868/FFFFFF?text=CROISSANTS" alt="Golden Flaky Croissants" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/8d6868/FFFFFF?text=CROISSANTS';">
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Viennoiserie</h3>
+                            <p class="text-sm text-gray-400">Flaky Pastries</p>
+                        </div>
+                    </div>
+
+                    <!-- Gallery Item 6: Donuts -->
+                    <div class="rounded-xl overflow-hidden shadow-2xl hover-scale cursor-pointer" onclick="openLightbox('https://placehold.co/800x600/5e3b3b/e0a9a1?text=DECORATED+DONUTS')">
+                        <img src="https://placehold.co/800x600/5e3b3b/e0a9a1?text=DECORATED+DONUTS" alt="Gourmet Decorated Doughnuts" class="w-full h-72 object-cover transition duration-500 ease-in-out" loading="lazy" onerror="this.onerror=null; this.src='https://placehold.co/800x600/5e3b3b/e0a9a1?text=DECORATED+DONUTS';"
+                        >
+                        <div class="p-4 bg-gray-900">
+                            <h3 class="text-xl font-semibold text-white">Gourmet Doughnuts</h3>
+                            <p class="text-sm text-gray-400">Daily Fresh</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-12">
+                    <button class="bg-accent text-gray-900 font-semibold px-8 py-3 rounded-lg text-lg hover:bg-gray-200 transition duration-300 shadow-xl">
+                        See Our Full Menu
+                    </button>
+                </div>
+            </div>
+        </section>
+        
+        <!-- About Section -->
+        <section id="about" class="py-16 md:py-24 bg-gray-50">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-12">
+                    Our Philosophy
+                </h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                    <div class="order-2 md:order-1">
+                        <p class="mt-4 text-gray-700 leading-relaxed text-lg">
+                            At **Ojukotimi**, we believe the best things in life are made slowly, with love, and with the highest quality ingredients. Every loaf of bread is naturally leavened, every pastry is hand-laminated, and every cake is baked from scratch using only local butter, farm-fresh eggs, and stone-ground flour.
+                        </p>
+                        <p class="mt-4 text-gray-700 leading-relaxed text-lg">
+                            We are committed to the craft of traditional baking, offering classic comforts alongside innovative seasonal creations. We invite you to taste the difference that passion makes, whether it’s in our signature sourdough or a beautifully decorated custom cake for your next celebration.
+                        </p>
+                        <div class="mt-8">
+                            <a href="#contact" class="inline-flex items-center text-xl text-accent hover:text-gray-900 transition duration-300 font-semibold">
+                                View Location & Hours Below &darr;
+                            </a>
+                        </div>
+                    </div>
+                    <div class="order-1 md:order-2 rounded-xl overflow-hidden shadow-2xl">
+                        <img 
+                            src="https://placehold.co/800x800/d4bba0/3b2c2c?text=Rustic+Bread+Basket+with+Wildflowers" 
+                            alt="A rustic basket of artisan bread next to a bouquet of wildflowers" 
+                            class="w-full h-auto object-cover"
+                            onerror="this.onerror=null; this.src='https://placehold.co/800x800/d4bba0/3b2c2c?text=Rustic+Bread+Basket+with+Wildflowers';"
+                        >
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Contact Footer -->
+    <footer id="contact" class="bg-gray-900 py-12 md:py-16">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h3 class="text-3xl font-extrabold text-white mb-4">Visit Us or Order Online</h3>
+            <p class="text-gray-400 mb-8 max-w-2xl mx-auto">
+                Enjoy our fresh bakes in-store, or place your order now for convenient pickup or delivery! For large events and custom cakes, please reach out via email.
+            </p>
+
+            <!-- NEW: Location & Hours Block -->
+            <div class="mb-10 text-white space-y-4">
+                <h4 class="text-2xl font-bold text-accent">Store Hours</h4>
+                <p class="text-xl font-semibold">Always Open (24/7)</p>
+                
+                <h4 class="text-2xl font-bold text-accent pt-4">Find Us</h4>
+                <p class="text-lg max-w-sm mx-auto">2 Odeda Area, At the Back of Police Quarters</p>
+            </div>
+            <!-- END NEW -->
+
+            <!-- Online Order Button -->
+            <div class="mb-10">
+                <a href="#" class="bg-accent text-gray-900 font-extrabold px-10 py-4 rounded-xl text-xl hover:bg-white transition duration-300 shadow-2xl inline-block transform hover:scale-105">
+                    Order Online Now
+                </a>
+            </div>
+
+            <div class="flex flex-col sm:flex-row justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-white">
+                <div class="flex items-center justify-center space-x-2">
+                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <span class="text-lg">orders@ojukotimi.com</span>
+                </div>
+                <div class="flex items-center justify-center space-x-2">
+                    <svg class="w-6 h-6 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.5l1.5 5 4-3-4 5-1.5 5H19a2 2 0 012 2v2a2 2 0 01-2 2H5a2 2 0 01-2-2v-2zm0 0h18"></path></svg>
+                    <span class="text-lg">@ojukotimibakes</span>
+                </div>
+            </div>
+
+            <p class="text-sm text-gray-600 mt-10">&copy; 2025 Ojukotimi. All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Lightbox Modal -->
+    <div id="lightbox" class="lightbox" onclick="closeLightbox()">
+        <img id="lightbox-image" class="lightbox-content rounded-lg shadow-2xl" src="" alt="Enlarged Image">
+    </div>
+
+    <script>
+        // --- Lightbox Functionality ---
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImage = document.getElementById('lightbox-image');
+
+        /**
+         * Opens the lightbox with the specified image URL.
+         * @param {string} url - The URL of the image to display.
+         */
+        function openLightbox(url) {
+            lightboxImage.src = url;
+            lightbox.style.display = 'flex';
+        }
+
+        /**
+         * Closes the lightbox.
+         */
+        function closeLightbox() {
+            lightbox.style.display = 'none';
+        }
+        
+        // Add keyboard support (Esc key) for closing the lightbox
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && lightbox.style.display === 'flex') {
+                closeLightbox();
+            }
+        });
+
+        // Simple smooth scroll polyfill for older browsers (Tailwind usually handles this but it's good practice)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+    </script>
+</body>
+</html>
+
